@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photolix - Panier</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">Photolix</a>
+    <a href="cart.html">Panier</a>
+  </header>
+
+  <main>
+    <h1>Votre panier</h1>
+    <section id="cart-items"></section>
+    <p id="cart-total"></p>
+    <button id="clear-cart">Vider le panier</button>
+
+    <form id="order-form" novalidate>
+      <h2>Vos coordonnées</h2>
+
+      <label for="firstName">Prénom :</label>
+      <input type="text" id="firstName">
+      <p class="error" id="firstName-error"></p>
+
+      <label for="lastName">Nom :</label>
+      <input type="text" id="lastName">
+      <p class="error" id="lastName-error"></p>
+
+      <label for="address">Adresse :</label>
+      <input type="text" id="address">
+      <p class="error" id="address-error"></p>
+
+      <label for="city">Ville :</label>
+      <input type="text" id="city">
+      <p class="error" id="city-error"></p>
+
+      <label for="email">Email :</label>
+      <input type="email" id="email">
+      <p class="error" id="email-error"></p>
+
+      <button type="submit">Valider la commande</button>
+      <p class="error" id="form-error"></p>
+    </form>
+  </main>
+
+  <script src="js/cart.js"></script>
+</body>
+</html>

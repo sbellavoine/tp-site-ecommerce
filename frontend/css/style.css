@@ -1,0 +1,518 @@
+/* =========================================================
+   Photolix - feuille de style
+   Ambiance rétro : papier crème, grain, polaroids,
+   titres grotesques et police machine à écrire
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Space+Mono:wght@400;700&display=swap");
+
+/* ---------- Variables ---------- */
+:root {
+  --paper: #ebe3d3;
+  --paper-light: #f7f2e8;
+  --ink: #1d1a17;
+  --ink-soft: #4a443d;
+  --green: #86bb9e;
+  --pink: #eba9cf;
+  --teal: #2e5559;
+  --red: #b3412c;
+
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  --page-width: 1100px;
+  --gutter: max(1.5rem, calc((100% - var(--page-width)) / 2));
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Les éléments masqués par le JS (attribut hidden) restent masqués */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.6;
+  /* Papier quadrillé */
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(29, 26, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 26, 23, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Grain photo posé par-dessus toute la page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.17 0 0 0 0 0.13 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+/* ---------- En-tête ---------- */
+header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem var(--gutter) 1rem;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* Bordure en dents de scie tout en haut */
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background:
+    linear-gradient(-45deg, transparent 6px, var(--ink) 6px) 0 0 / 14px 10px repeat-x,
+    linear-gradient(45deg, transparent 6px, var(--ink) 6px) 0 0 / 14px 10px repeat-x;
+}
+
+header a {
+  text-decoration: none;
+}
+
+/* Logo */
+header a:first-child {
+  font-size: 1.05rem;
+}
+
+header a:first-child::before {
+  content: "✦ ";
+}
+
+/* Lien panier en forme d'étiquette */
+header a:last-child {
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--ink);
+  font-size: 0.8rem;
+  transition: background-color 0.15s;
+}
+
+header a:last-child:hover {
+  background-color: var(--ink);
+  color: var(--paper-light);
+}
+
+/* ---------- Contenu ---------- */
+main {
+  padding: 3rem var(--gutter) 5rem;
+}
+
+/* Grand titre de page */
+main > h1 {
+  margin-bottom: 2.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+main > h1::after {
+  content: "✦";
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.45em;
+  color: var(--pink);
+  vertical-align: top;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+/* ---------- Boutons ---------- */
+button {
+  padding: 0.85rem 1.6rem;
+  border: 2px solid var(--ink);
+  background-color: var(--pink);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Boutons secondaires */
+#clear-cart,
+.cart-item button {
+  background-color: var(--paper-light);
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ---------- Champs de formulaire ---------- */
+label {
+  display: block;
+  margin: 1.2rem 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+input,
+select {
+  width: 100%;
+  max-width: 340px;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background-color: var(--paper-light);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 var(--green);
+}
+
+/* ---------- Accueil : grille de polaroids ---------- */
+#products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 3rem 2.5rem;
+}
+
+.product-card {
+  display: block;
+  padding: 14px 14px 20px;
+  border: 2px solid var(--ink);
+  background-color: var(--paper-light);
+  text-decoration: none;
+  box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.product-card:nth-child(3n) {
+  transform: rotate(-0.6deg);
+}
+
+.product-card:hover {
+  transform: rotate(0) translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+  filter: sepia(0.3) saturate(0.85) contrast(1.05);
+  transition: filter 0.2s;
+}
+
+.product-card:hover img {
+  filter: none;
+}
+
+.product-card h2 {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Prix en étiquette */
+.product-card p {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--ink);
+  background-color: var(--green);
+  font-weight: 700;
+}
+
+/* ---------- Page produit ---------- */
+#product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+#product-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  padding: 16px 16px 56px;
+  border: 2px solid var(--ink);
+  background-color: var(--paper-light);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(-2deg);
+  filter: sepia(0.2) contrast(1.05);
+}
+
+#product-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+#product-description {
+  margin: 1.2rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+/* Ligne du prix */
+#product-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+#product p:has(#product-price) {
+  margin: 1.8rem 0 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+#message {
+  min-height: 1.6em;
+  margin-top: 1rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* ---------- Panier ---------- */
+/* Deux colonnes : articles à gauche, formulaire à droite */
+main:has(#order-form) {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  /* La dernière ligne absorbe la hauteur du formulaire */
+  grid-template-rows: auto auto auto auto 1fr;
+  column-gap: 4rem;
+  align-items: start;
+}
+
+main:has(#order-form) > h1 {
+  grid-column: 1 / -1;
+}
+
+main:has(#order-form) > #cart-items,
+main:has(#order-form) > #cart-total,
+main:has(#order-form) > #clear-cart {
+  grid-column: 1;
+}
+
+#clear-cart {
+  justify-self: start;
+}
+
+#order-form {
+  grid-column: 2;
+  grid-row: 2 / 6;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 2px dashed var(--ink);
+}
+
+.cart-item:first-child {
+  padding-top: 0;
+}
+
+.cart-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  padding: 6px 6px 18px;
+  border: 2px solid var(--ink);
+  background-color: var(--paper-light);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.cart-item h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.cart-item p {
+  margin: 0.2rem 0;
+}
+
+.cart-item button {
+  margin-top: 0.6rem;
+}
+
+#cart-total {
+  margin: 1.5rem 0;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+/* Formulaire en "fiche" */
+#order-form {
+  padding: 2rem 2.2rem 2.2rem;
+  border: 2px solid var(--ink);
+  background-color: var(--paper-light);
+  box-shadow: 8px 8px 0 var(--teal);
+}
+
+#order-form h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+#order-form input {
+  max-width: none;
+}
+
+#order-form button[type="submit"] {
+  width: 100%;
+  margin-top: 1.2rem;
+  background-color: var(--green);
+}
+
+.error {
+  margin: 0.3rem 0 0;
+  color: var(--red);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.error:empty {
+  margin: 0;
+}
+
+/* ---------- Confirmation ---------- */
+#confirmation {
+  max-width: 720px;
+  padding: 2rem 2.2rem;
+  border: 2px solid var(--ink);
+  background-color: var(--paper-light);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+#confirmation > p:first-child {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+}
+
+/* Numéro de commande façon ticket */
+#confirmation strong {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  background-color: var(--green);
+  border: 2px solid var(--ink);
+  word-break: break-all;
+}
+
+#confirmation > p:last-child strong {
+  margin-top: 1.5rem;
+  padding: 0.4rem 1rem;
+  background-color: var(--pink);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Lien "Retour à la boutique" */
+main > a {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.85rem 1.6rem;
+  border: 2px solid var(--ink);
+  background-color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 760px) {
+  #product,
+  main:has(#order-form) {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 2.5rem;
+  }
+
+  #order-form {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cart-item {
+    grid-template-columns: 100px 1fr;
+  }
+}
